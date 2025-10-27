@@ -1,8 +1,10 @@
+use log::{debug, error};
+
 use crate::core::connection::load_cert;
 use crate::core::certificate::Certificate;
 
-pub fn check(domain: &str, port: &u16, json: bool) {
-    println!("Checking certificate for {}:{}", domain, port);
+pub fn view(domain: &str, port: &u16, json: bool) {
+    debug!("Отображение информации сертификата для {}:{}", domain, port);
     let x509_cert = load_cert(domain, port).unwrap();
 
     let cert = Certificate::new(domain, port, &x509_cert);
@@ -13,7 +15,7 @@ pub fn check(domain: &str, port: &u16, json: bool) {
                 println!("{}", json_string);
             }
             Err(e) => {
-                eprintln!("Ошибка сериализации: {}", e);
+                error!("Ошибка сериализации: {}", e);
             }
         }
     } else {

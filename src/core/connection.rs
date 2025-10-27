@@ -1,5 +1,6 @@
 use std::net::{TcpStream, ToSocketAddrs, SocketAddr};
 use std::time::{Duration};
+use log::{debug, error};
 use openssl::ssl::{SslConnector, SslMethod, SslVerifyMode};
 use openssl::x509::X509;
 
@@ -13,11 +14,11 @@ pub fn load_cert(domain: &str, port: &u16) -> Option<X509> {
     
     match stream {
         Ok(tcp_stream) => {
-            println!("ТСР соединение установлено!");
+            debug!("ТСР соединение установлено!");
             ssl_connect(&tcp_stream, domain)
         }
         Err(e) => {
-            println!("Ошибка установления ТСР соединения: {}", e);
+            error!("Ошибка установления ТСР соединения: {}", e);
             None
         }
     }
@@ -30,11 +31,11 @@ fn resolve_adress(addr: &str) -> Option<SocketAddr> {
     match result {
         Ok(mut iter_sock) => {
             let sock_addr = iter_sock.next()?;
-            println!("Адрес после разрешения имени: {}", &sock_addr);
+            debug!("Адрес после разрешения имени: {}", &sock_addr);
             Some(sock_addr)
         }
         Err(e) => {
-            eprintln!("При разрешении имени произошла ошибка: {}", e);
+            error!("При разрешении имени произошла ошибка: {}", e);
             None
         }
     }
