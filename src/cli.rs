@@ -1,3 +1,5 @@
+use std::path::PathBuf;
+
 use clap::{Parser, Subcommand};
 
 /// Утилита проверки валидности сертификатов
@@ -19,8 +21,8 @@ pub struct Cli {
 
 #[derive(Subcommand)]
 pub enum Command {
-    /// Команда проверки сертификата
-    Check {
+    /// Команда отображения данных сертификата по доменному имени хоста и порту
+    View {
         /// Имя хоста
         #[arg(short, long)]
         domain: String,
@@ -28,6 +30,12 @@ pub enum Command {
         #[arg(short, long, default_value="443")]
         port: u16,
     },
+    /// Команда отображения данных сертификата по файлу
+    File {
+        /// Путь к файлу сертификата
+        #[arg(value_name = "FILENAME")]
+        filename: PathBuf,
+    }
 }
 
 pub fn parse() -> Cli {

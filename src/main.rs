@@ -1,9 +1,7 @@
-use env_logger;
-
 mod cli;
 mod core;
 
-use core::command::view;
+use core::command::{view, file};
 
 use anyhow::Result;
 
@@ -13,8 +11,11 @@ fn main() -> Result<()>{
     let args = cli::parse();
 
     match args.command {
-        cli::Command::Check { domain, port } => {
+        cli::Command::View { domain, port } => {
             view(&domain, &port, args.json);
+        },
+        cli::Command::File { filename } => {
+            file(&filename, args.json);
         }
     }
 
